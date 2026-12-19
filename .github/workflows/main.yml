@@ -1,0 +1,23 @@
+name: Daily DATAROMA Dashboard Check
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+jobs:
+  check-dashboard:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check dashboard website
+        run: |
+          echo "Checking DATAROMA dashboard..."
+          curl --fail --location --retry 3 \
+            https://investoraimania.github.io/FirstWeb13F/ \
+            --output /dev/null
+
+      - name: Confirm successful check
+        run: |
+          echo "Dashboard website is accessible."
+          echo "Check completed."
